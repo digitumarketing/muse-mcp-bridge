@@ -1,0 +1,15 @@
+{
+  "mcp_servers": {
+    "digitum_bridge": {
+      "transport": "stdio",
+      "command": "node",
+      "args": [
+        "--env-file=/ABSOLUTE/PATH/TO/PRIVATE/.env",
+        "/ABSOLUTE/PATH/TO/digitum-muse-bridge/src/index.mjs",
+        "stdio"
+      ],
+      "enabled": true,
+      "mode": "optional"
+    }
+  }
+}

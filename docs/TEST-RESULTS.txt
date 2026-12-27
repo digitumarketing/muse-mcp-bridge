@@ -1,0 +1,33 @@
+✔ OpenAI Responses uses fixed endpoint, bearer auth, store:false and output extraction (7.426333ms)
+✔ Claude Messages uses API key, version, max tokens and actual messages (0.295583ms)
+✔ Gemini generateContent uses Google key and excludes thought parts (0.283959ms)
+✔ Gemini OAuth mode sends existing access token and quota project only (0.216208ms)
+✔ SIWC existing token mode streams, does not use API key or unsupported fields (0.722583ms)
+✔ SIWC partial stream is not treated as success (0.373875ms)
+✔ Local thread continuation preserves messages and uses Gemini model role (0.624208ms)
+✔ Same request ID replays exactly; changed arguments rejected; concurrent duplicates call once (0.324666ms)
+✔ Requests carry no history or internal consumer conversation IDs (0.131917ms)
+✔ Unconfigured credentials prevent outbound call and hide secrets in status (0.207333ms)
+✔ Provider error sanitized, redirect disabled and ambiguous request not resent (0.25675ms)
+✔ Empty or blocked output is a failure (0.20525ms)
+✔ Muse4AI list filters employees, assign uses documented POST and idempotency header (0.472625ms)
+✔ Muse4AI get/wait uses documented route and removes signed file URLs (0.177917ms)
+✔ Return path explicitly sends previously stored model result to completed Muse4AI task (0.357625ms)
+✔ Muse4AI refuses reply to non-terminal task and forbidden employee (0.211083ms)
+✔ Missing Muse config fails closed (0.058583ms)
+✔ State saved owner-only, restart replays, file does not store credential (1.361375ms)
+✔ MCP initialization, notifications, tools list and call, invalid tool (0.261959ms)
+✔ Every MCP tool has matching OpenAPI operation and proper read/write method (0.171584ms)
+✔ Config rejects public listener and non-loopback Muse4AI host; placeholder HTTP token rejected (0.158292ms)
+✔ HTTP rejects bad auth, host, origin; exposes schema; MCP and JSON routes work with mocks (3.547292ms)
+✔ State-file process lock prevents two writers and can be released (0.743542ms)
+✔ HTTP rejects legacy/unknown MCP protocol headers and unknown REST fields (0.293ms)
+✔ Executable stdio smoke test uses no real credentials and returns MCP JSON only (42.054166ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.349042
