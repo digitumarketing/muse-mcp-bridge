@@ -1,0 +1,13 @@
+{
+  // The live "digitum-model-bridge" Worker currently runs a different build. Keep this name distinct so a deploy cannot overwrite it.
+  "name": "digitum-model-bridge-next",
+  "main": "src/worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "durable_objects": {"bindings": [{"name": "TENANTS", "class_name": "BridgeTenant"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["BridgeTenant"]}],
+  // Set in the dashboard or with `wrangler secret put`; deploys keep them:
+  // TOKEN_HASHES, OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY and *_MODEL.
+  "keep_vars": true
+}

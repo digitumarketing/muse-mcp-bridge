@@ -10,6 +10,7 @@ export const TOOL_DEFS=[
   {name:'bridge_status',description:'List configured model providers and Muse4AI capabilities. No secrets, no live upstream request.',inputSchema:schema({}),annotations:annotations(true,true)},
   {name:'ask_model',description:'Send text to the selected provider model, not a consumer chat. May incur model usage or cost. Returns text and bridge thread_id; supply that ID to continue. Reuse request_id only for an identical request.',inputSchema:schema({provider:{type:'string',enum:['openai','claude','gemini']},prompt:str(1,32000),thread_id:tid,request_id:rid},['provider','prompt','request_id']),annotations:annotations(false,true)},
   {name:'get_thread',description:'Read one bridge-owned model thread by ID. This does not access any consumer chat history.',inputSchema:schema({thread_id:tid},['thread_id']),annotations:annotations(true,true)},
+  {name:'delete_thread',description:'Permanently delete one bridge-owned model thread and the saved answers that belong to it. Cannot be undone. Does not delete anything held by the model provider.',inputSchema:schema({thread_id:tid},['thread_id']),annotations:{readOnlyHint:false,destructiveHint:true,idempotentHint:true,openWorldHint:false}},
   {name:'list_muse_employees',description:'List allowlisted Muse4AI employee handles via the local Muse4AI REST API.',inputSchema:schema({}),annotations:annotations(true,true)},
   {name:'assign_muse_task',description:'Create a Muse4AI task for an allowlisted employee. This uses Muse account allowance. Repeat only identical request_id; automatic follow-ups are off.',inputSchema:schema({employee:str(1,64,{pattern:'^@?[A-Za-z0-9_-]+$'}),prompt:str(1,32000),request_id:rid,confirm:{type:'boolean',const:true}},['employee','prompt','request_id','confirm']),annotations:annotations(false,true)},
   {name:'get_muse_task',description:'Read or wait for a Muse4AI task the configured credential can access, belonging to an allowlisted employee. Wait limited to 50 seconds.',inputSchema:schema({task_id:mcode,wait_seconds:{type:'integer',minimum:0,maximum:50}},['task_id']),annotations:annotations(true,true)},
@@ -52,8 +53,9 @@ export function createService(config,store,adapters,muse) {
   }
   async function dispatch(name,a) {
     switch(name) {
-      case 'bridge_status': return {providers:Object.entries(config.providers).map(([provider,p])=>({provider,configured:!!(p.model&&p.token),model:p.model,authentication:p.mode})),muse4ai:{configured:!!(config.muse.token&&config.muse.employees.length),employees:config.muse.employees},consumer_chat_history:false};
+      case 'bridge_status': return {providers:Object.entries(config.providers).map(([provider,p])=>({provider,configured:!!(p.model&&p.token),model:p.model,authentication:p.mode})),...(config.muse?{muse4ai:{configured:!!(config.muse.token&&config.muse.employees.length),employees:config.muse.employees}}:{}),consumer_chat_history:false};
       case 'get_thread': return {thread:structuredClone(thread(a.thread_id))};
+      case 'delete_thread': return {thread_id:a.thread_id,deleted:store.deleteThread(a.thread_id)};
       case 'ask_model': {
         const p=config.providers[a.provider];
         insist(p?.token&&p.model,'Provider is not configured.','provider_unconfigured',503);

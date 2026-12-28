@@ -179,7 +179,7 @@ test('HTTP rejects bad auth, host, origin; exposes schema; MCP and JSON routes w
   assert.equal((await simulate(s,{url:'/openapi.json'})).body.openapi,'3.1.0');
   const r=await simulate(s,{method:'POST',url:'/v1/tools/ask_model',headers:auth,body:ask('gemini')});assert.equal(r.status,200);assert.equal(r.body.text,'Gemini mock answer');
   assert.equal((await simulate(s,{url:'/v1/tools/get_thread?thread_id='+r.body.thread_id,headers:auth})).body.thread.id,r.body.thread_id);
-  const m=await simulate(s,{method:'POST',url:'/mcp',headers:auth,body:{jsonrpc:'2.0',id:1,method:'tools/list'}});assert.equal(m.body.result.tools.length,8);
+  const m=await simulate(s,{method:'POST',url:'/mcp',headers:auth,body:{jsonrpc:'2.0',id:1,method:'tools/list'}});assert.equal(m.body.result.tools.length,9);
   const n=await simulate(s,{method:'POST',url:'/mcp',headers:auth,body:{jsonrpc:'2.0',method:'notifications/initialized'}});assert.equal(n.status,202);
   assert.equal((await simulate(s,{url:'/mcp',headers:auth})).status,405);
   assert.equal((await simulate(s,{method:'POST',url:'/mcp',headers:auth,body:'{' })).body.error.code,-32700);

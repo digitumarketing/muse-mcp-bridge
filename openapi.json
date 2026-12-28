@@ -207,6 +207,74 @@
         ]
       }
     },
+    "/v1/tools/delete_thread": {
+      "post": {
+        "operationId": "delete_thread",
+        "summary": "delete thread",
+        "description": "Permanently delete one bridge-owned model thread and the saved answers that belong to it. Cannot be undone. Does not delete anything held by the model provider.",
+        "security": [
+          {
+            "BridgeBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tool result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid arguments"
+          },
+          "401": {
+            "description": "Missing or invalid connector credential"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Unknown resource"
+          },
+          "409": {
+            "description": "Conflict or uncertain attempt requiring review"
+          },
+          "502": {
+            "description": "Upstream failure"
+          },
+          "503": {
+            "description": "Integration not configured"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "thread_id": {
+                    "type": "string",
+                    "minLength": 36,
+                    "maxLength": 36,
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  }
+                },
+                "required": [
+                  "thread_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/tools/list_muse_employees": {
       "get": {
         "operationId": "list_muse_employees",

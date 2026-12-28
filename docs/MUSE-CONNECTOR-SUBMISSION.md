@@ -14,3 +14,9 @@ Proposed later submission, contingent on Meta approval and user consent:
 8. Only after approval enable the connector in Muse. Its tool response is the verified return mechanism, not an unsolicited message to a consumer Muse conversation. For later multi-user operation, replace the single-user state file and static bearer with authenticated tenant isolation and per-user secrets/permissions.
 
 None of the above integration prerequisites have been completed. The local Muse Code MCP path is the simplest separately documented alternative and has no requirement to publish a consumer Muse connector.
+
+## Update, 28 December 2026
+
+- The public guidelines (section 5.4) accept OAuth client credentials or an API key, so an external OAuth server is not strictly required.
+- A public listing still needs business verification, the data questionnaire, a maintained test account and tool review.
+- `src/worker/` is the hosted adaptation described in step 3. See "Hosted version" in the README.

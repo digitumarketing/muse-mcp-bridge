@@ -1,6 +1,6 @@
 # Digitum Model Bridge
 
-**Status:** local source prototype, mock-tested, not connected, published, or deployed. Research snapshot: 27 December 2026.
+**Status:** prototype, mock-tested, not connected to a live Muse account. Research snapshot: 27 December 2026.
 
 This is a separate implementation, not a fork or modification of Muse4AI. Its goal is to let a Muse-side agent initiate work with OpenAI, Anthropic Claude and Google Gemini models and receive their answers. It also offers an optional, verified-in-source integration with Muse4AI's employee task REST API for assigning work and sending a model answer back to an employee's existing, completed **Muse4AI task**.
 
@@ -52,6 +52,16 @@ It does not access consumer ChatGPT, Claude.ai or Gemini app chat histories or c
 ```
 
 A model response is untrusted text. It cannot automatically invoke shell commands, provider tools, account operations or another task. Calling agents may decide what to do with output; preserve user approval before side effects. There is no automatic agent ping-pong.
+
+## Hosted version (Cloudflare Worker)
+
+`src/worker/` runs the same model tools on Cloudflare: `bridge_status`, `ask_model`, `get_thread`, `delete_thread`. Muse4AI tools stay local-only. It has been tested with mocks and in the local Workers runtime (`wrangler dev`), but not with a real provider key or a live Muse account.
+
+- Endpoint: `POST /mcp` (Streamable HTTP, JSON replies), or the REST routes in `/openapi.json`. Public pages: `/`, `/privacy`, `/terms`, `/health`.
+- Auth: `Authorization: Bearer <key>` or `x-api-key: <key>`. The `TOKEN_HASHES` secret maps a name to the SHA-256 hex of its key, for example `{"owner":"<hash>"}`. Each name gets its own isolated Durable Object.
+- Provider secrets: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, each with its `OPENAI_MODEL`, `ANTHROPIC_MODEL` or `GEMINI_MODEL`. Consumer ChatGPT or Claude subscriptions do not work here.
+- Limits: 100 `ask_model` calls per key per UTC day, replays included (`DAILY_CALL_LIMIT`). Inactive threads and saved answers are purged after 30 days.
+- Deploy with `npx wrangler deploy`. The Worker already live as `digitum-model-bridge` is a different build (0.2.0-alpha.1) whose source is not in this repository, so `wrangler.jsonc` uses another name.
 
 ## Requirements and offline tests
 

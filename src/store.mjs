@@ -41,6 +41,13 @@ export class Store {
     this.data.operations[k]={signature,status:'pending'};this.save();
     return {replay:false};
   }
+  // Drops the thread and every saved answer from it. Request IDs stay reserved so a replay cannot resend.
+  deleteThread(id) {
+    const existed=Object.hasOwn(this.data.threads,id);
+    delete this.data.threads[id];
+    for(const op of Object.values(this.data.operations)) if(op.result?.thread_id===id){delete op.result;op.status='deleted';}
+    this.save();return existed;
+  }
   complete(id,result) { const op=this.data.operations[this.key(id)];op.status='done';op.result=result;this.save(); }
   fail(id) { const op=this.data.operations[this.key(id)]; if(op) {op.status='needs_review';this.save();} }
 }
